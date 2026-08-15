@@ -40,6 +40,19 @@ Treat presenter view as an adapter over the deck model. It may provide:
 
 Keep persistent notes and audience state in the product's governed storage. Do not make a copied template script or localStorage the authoritative record.
 
+### Presenter display contract
+
+- Render audience and presenter content in separate routes, windows, or displays. Never place notes, transitions, private cues, or presenter diagnostics in the audience surface.
+- Identify navigation messages by stable `slideId`. Array indexes may be included as ephemeral render hints but must not become persistent identity.
+- On presenter startup or reconnect, request and recover the audience's current slide instead of assuming page one.
+- Support two-way previous, next, and direct navigation while preventing feedback loops.
+- Show the current slide, the next slide or an explicit end-of-deck state, cue-card notes, transition text, elapsed time, planned time, and page position.
+- Keep timer pause, resume, and reset state local to the presenter unless rehearsal records are explicitly persisted.
+- Provide keyboard navigation without capturing keystrokes from focused form fields or controls.
+- Treat `BroadcastChannel`, `postMessage`, WebSocket, or similar mechanisms only as runtime transport. The structured deck model and governed notes storage remain authoritative.
+- Provide a visible fallback when popup creation, second-screen connection, or synchronization fails.
+- Validate that presenter-only content is absent from the rendered audience DOM. Client-side bundling is not a confidentiality boundary; use server-side authorization when notes require access control.
+
 ## Creative node
 
 Use creative nodes selectively. A creative node must declare:

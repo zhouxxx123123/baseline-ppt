@@ -11,6 +11,7 @@ Baseline — PPT separates presentation work into two cooperating skills:
 
 - Keep the structured slide model as the editable source of truth.
 - Separate deck authoring from component ingestion.
+- Support separate audience and presenter surfaces for formal HTML/React talks, with synchronized navigation, cue-card notes, timing, and next-slide preview.
 - Preserve semantic IDs, provenance, licenses, and adapter capabilities.
 - Treat HTML, PPTX, PDF, PNG, and video as explicit render/export adapters.
 - Record missing validation evidence as `unknown`, never as a pass.

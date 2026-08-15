@@ -121,6 +121,8 @@ Fix structural errors before rendering.
 Read [references/presenter-creative-contracts.md](references/presenter-creative-contracts.md) when either mode applies.
 
 - For a formal talk, attach notes by stable `slideId`. Separate audience-visible content from `purpose`, `talk`, `transition`, cues, and timing.
+- When presenter view is requested for HTML/React, provide a separate presenter surface with current and next previews, cue-card notes, elapsed and planned time, direct navigation, and audience-screen recovery. Never render presenter notes in the audience surface.
+- Synchronize presenter and audience navigation by stable `slideId`; treat `BroadcastChannel`, `postMessage`, or similar mechanisms as runtime transport, never as the authoritative deck or notes store.
 - Keep planned talk time at or below 90% of the available duration unless the user sets another budget.
 - For a creative node, declare the authoritative state, temporary smooth state, renderer version, performance tiers, reduced-motion behavior, fallback, teardown, and deterministic capture state.
 - Never make the whole deck depend on WebGL because one page benefits from it.
@@ -148,6 +150,8 @@ For HTML/React validation, expose a route or mode that:
 - marks each slide with `[data-layout]`;
 - disables nondeterministic animation;
 - sets `data-deck-ready="true"` only after fonts, images, and renderers are ready.
+
+When presenter view is included, expose it as a distinct route, query mode, or window; validate initial state synchronization, two-way navigation, timer controls, next-slide behavior on the final page, and the absence of rendered notes from the audience surface.
 
 ### 8. Run quality gates
 
