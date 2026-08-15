@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0",
+  "license": "AGPL-3.0-only",
+  "id": "workforceos-dark",
+  "name": "WorkforceOS Dark Core Component Demo",
+  "tokens": {
+    "colors": {
+      "background": "#07111F",
+      "surface": "#102033",
+      "surfaceRaised": "#172A40",
+      "text": "#F5F7FA",
+      "muted": "#9FB0C3",
+      "accent": "#5B8CFF",
+      "positive": "#46C98B",
+      "warning": "#F2B84B",
+      "negative": "#F06A73"
+    },
+    "charts": {
+      "categorical": ["#5B8CFF", "#46C98B", "#F2B84B", "#B18CFF", "#F06A73"]
+    },
+    "typography": {
+      "display": "Inter, Noto Sans SC, sans-serif",
+      "body": "Inter, Noto Sans SC, sans-serif"
+    },
+    "spacing": {"unit": 8, "pageX": 96, "pageY": 72, "safeBottom": 48},
+    "radii": {"card": 16}
+  },
+  "layoutIds": ["metric-focus", "chart-analysis", "diagram-explain", "hierarchy-explain", "timeline-explain"],
+  "outputCapabilities": ["html", "pptx", "pdf", "png"]
+}

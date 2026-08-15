@@ -1,0 +1,148 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+
+:root {
+  --ppt-background: #07111f;
+  --ppt-surface: #102033;
+  --ppt-surface-raised: #172a40;
+  --ppt-text: #f5f7fa;
+  --ppt-muted: #9fb0c3;
+  --ppt-accent: #5b8cff;
+  --ppt-positive: #46c98b;
+  --ppt-warning: #f2b84b;
+  --ppt-negative: #f06a73;
+  --ppt-chart-1: #5b8cff;
+  --ppt-chart-2: #46c98b;
+  --ppt-chart-3: #f2b84b;
+  --ppt-chart-4: #b18cff;
+  --ppt-font-display: Inter, "Noto Sans SC", sans-serif;
+  --ppt-font-body: Inter, "Noto Sans SC", sans-serif;
+  --ppt-radius-card: 16px;
+}
+
+:where([data-component]) {
+  box-sizing: border-box;
+  color: var(--ppt-text);
+  font-family: var(--ppt-font-body);
+}
+
+.ppt-metric-card {
+  display: grid;
+  gap: 0.4rem;
+  min-width: 15rem;
+  padding: 1.25rem;
+  border: 1px solid color-mix(in srgb, var(--ppt-muted) 28%, transparent);
+  border-radius: var(--ppt-radius-card);
+  background: var(--ppt-surface);
+}
+
+.ppt-metric-card p,
+.ppt-chart p,
+.ppt-diagram h3 {
+  margin: 0;
+}
+
+.ppt-metric-label,
+.ppt-source {
+  color: var(--ppt-muted);
+}
+
+.ppt-metric-value {
+  display: flex;
+  align-items: baseline;
+  gap: 0.25rem;
+}
+
+.ppt-metric-value strong {
+  font-family: var(--ppt-font-display);
+  font-size: clamp(2rem, 6vw, 4.5rem);
+  line-height: 1;
+}
+
+.ppt-metric-trend[data-trend="up"] { color: var(--ppt-positive); }
+.ppt-metric-trend[data-trend="down"] { color: var(--ppt-negative); }
+.ppt-metric-trend[data-trend="neutral"] { color: var(--ppt-muted); }
+
+.ppt-chart {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 1rem;
+  border-radius: var(--ppt-radius-card);
+  background: var(--ppt-surface);
+}
+
+.ppt-chart figcaption {
+  font-family: var(--ppt-font-display);
+  font-size: 1.25rem;
+  font-weight: 650;
+}
+
+.ppt-chart-visual {
+  display: block;
+  width: 100%;
+  max-height: 28rem;
+}
+
+.ppt-chart-axis {
+  stroke: var(--ppt-muted);
+  stroke-width: 2;
+}
+
+.ppt-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  color: var(--ppt-muted);
+  list-style: none;
+}
+
+.ppt-chart-data,
+.ppt-diagram-relations {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.ppt-diagram {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+  border-radius: var(--ppt-radius-card);
+  background: color-mix(in srgb, var(--ppt-surface) 76%, transparent);
+}
+
+.ppt-diagram-nodes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ppt-diagram-nodes li {
+  display: grid;
+  gap: 0.35rem;
+  min-height: 4.5rem;
+  padding: 0.85rem;
+  border: 1px solid color-mix(in srgb, var(--ppt-muted) 24%, transparent);
+  border-radius: calc(var(--ppt-radius-card) * 0.75);
+  background: var(--ppt-surface-raised);
+}
+
+.ppt-diagram-nodes span {
+  color: var(--ppt-muted);
+  font-size: 0.875rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where([data-component]) { scroll-behavior: auto; }
+}

@@ -1,0 +1,24 @@
+GNU Affero General Public License v3.0 only
+
+SPDX-License-Identifier: AGPL-3.0-only
+
+Copyright (C) 2026 WorkforceOS contributors
+
+The original source code, component contracts, schemas, fixtures, styles, and
+documentation in this skill are free software: you may redistribute and/or
+modify them under version 3 of the GNU Affero General Public License as
+published by the Free Software Foundation.
+
+This work is distributed without any warranty; without even the implied
+warranty of merchantability or fitness for a particular purpose.
+
+Official license terms:
+https://www.gnu.org/licenses/agpl-3.0.html
+
+SPDX canonical record:
+https://spdx.org/licenses/AGPL-3.0-only.html
+
+This notice selects version 3 only, not "version 3 or any later version".
+Third-party repositories, packages, assets, fonts, examples, and reference
+links mentioned by this skill are not relicensed. They remain under their own
+licenses and are included only when their individual provenance permits it.

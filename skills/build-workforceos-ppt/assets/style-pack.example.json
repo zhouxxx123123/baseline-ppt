@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "1.0",
+  "license": "AGPL-3.0-only",
+  "id": "workforceos-dark",
+  "name": "WorkforceOS Dark",
+  "tokens": {
+    "colors": {
+      "background": "#07111F",
+      "surface": "#102033",
+      "text": "#F5F7FA",
+      "muted": "#9FB0C3",
+      "accent": "#5B8CFF",
+      "positive": "#46C98B",
+      "warning": "#F2B84B"
+    },
+    "typography": {
+      "display": "Inter, Noto Sans SC, sans-serif",
+      "body": "Inter, Noto Sans SC, sans-serif",
+      "code": "JetBrains Mono, monospace"
+    },
+    "spacing": {
+      "unit": 8,
+      "pageX": 96,
+      "pageY": 72,
+      "safeBottom": 48
+    },
+    "shape": {
+      "radius": 20,
+      "stroke": 1
+    }
+  },
+  "motion": {
+    "durationMs": [180, 320, 520],
+    "reducedMotion": "crossfade-or-none"
+  },
+  "layoutIds": [
+    "cover-hero",
+    "statement-focus",
+    "split-evidence",
+    "architecture-flow",
+    "closing-action"
+  ],
+  "outputCapabilities": ["html", "pptx", "pdf", "png"]
+}

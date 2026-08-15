@@ -1,0 +1,215 @@
+{
+  "schemaVersion": "1.0",
+  "license": "AGPL-3.0-only",
+  "deck": {
+    "id": "core-component-registry-demo",
+    "title": "Core Component Registry Demo",
+    "goal": "Prove seven registered semantic components resolve through HTML and PPTX adapters",
+    "audience": ["Presentation system maintainers"],
+    "taskType": "system-demo",
+    "presentationMode": "self-guided",
+    "targetMinutes": 8,
+    "stylePackId": "workforceos-dark"
+  },
+  "componentRegistryRef": {
+    "id": "workforceos-ppt-components",
+    "version": "1.1.0"
+  },
+  "layoutRegistry": [
+    {
+      "id": "metric-focus",
+      "contentShapes": ["metric"],
+      "requiredRoles": ["title", "evidence"],
+      "allowedNodeTypes": ["text", "metric"],
+      "allowedComponents": ["metric-card"],
+      "capabilities": ["html", "pptx", "pdf"]
+    },
+    {
+      "id": "chart-analysis",
+      "contentShapes": ["chart"],
+      "requiredRoles": ["title", "analysis"],
+      "allowedNodeTypes": ["text", "chart"],
+      "allowedComponents": ["trend-line", "comparison-bars"],
+      "capabilities": ["html", "pptx", "pdf"]
+    },
+    {
+      "id": "diagram-explain",
+      "contentShapes": ["diagram"],
+      "requiredRoles": ["title", "explanation"],
+      "allowedNodeTypes": ["text", "diagram"],
+      "allowedComponents": ["process-flow", "architecture-map"],
+      "capabilities": ["html", "pptx", "pdf"]
+    },
+    {
+      "id": "hierarchy-explain",
+      "contentShapes": ["diagram", "hierarchy"],
+      "requiredRoles": ["title", "hierarchy"],
+      "allowedNodeTypes": ["text", "diagram"],
+      "allowedComponents": ["org-chart"],
+      "capabilities": ["html", "pptx", "pdf"]
+    },
+    {
+      "id": "timeline-explain",
+      "contentShapes": ["diagram", "time"],
+      "requiredRoles": ["title", "milestone"],
+      "allowedNodeTypes": ["text", "diagram"],
+      "allowedComponents": ["timeline"],
+      "capabilities": ["html", "pptx", "pdf"]
+    }
+  ],
+  "assets": [],
+  "slides": [
+    {
+      "id": "registered-metric-card",
+      "title": "Metric Card",
+      "purpose": "Demonstrate semantic KPI data",
+      "layoutId": "metric-focus",
+      "content": [
+        {"id": "title", "type": "text", "role": "title", "text": "Metric Card"},
+        {
+          "id": "automation-metric",
+          "type": "metric",
+          "componentId": "metric-card",
+          "componentVersion": "1.0.0",
+          "role": "evidence",
+          "props": {"value": 42, "unit": "%", "label": "自动化覆盖率", "trend": "up", "comparison": "较上季度 +8%", "source": "内部运营数据"}
+        }
+      ]
+    },
+    {
+      "id": "registered-trend-line",
+      "title": "Trend Line",
+      "purpose": "Demonstrate an editable native line-chart mapping",
+      "layoutId": "chart-analysis",
+      "content": [
+        {"id": "title", "type": "text", "role": "title", "text": "Trend Line"},
+        {
+          "id": "adoption-trend",
+          "type": "chart",
+          "componentId": "trend-line",
+          "componentVersion": "1.0.0",
+          "role": "analysis",
+          "props": {
+            "title": "季度采用率趋势",
+            "categories": ["Q1", "Q2", "Q3", "Q4"],
+            "series": [{"name": "采用率", "values": [18, 27, 39, 52]}],
+            "source": "产品分析"
+          }
+        }
+      ]
+    },
+    {
+      "id": "registered-comparison-bars",
+      "title": "Comparison Bars",
+      "purpose": "Demonstrate an editable native bar-chart mapping",
+      "layoutId": "chart-analysis",
+      "content": [
+        {"id": "title", "type": "text", "role": "title", "text": "Comparison Bars"},
+        {
+          "id": "solution-comparison",
+          "type": "chart",
+          "componentId": "comparison-bars",
+          "componentVersion": "1.0.0",
+          "role": "analysis",
+          "props": {
+            "title": "方案效果对比",
+            "categories": ["准确率", "速度", "覆盖率"],
+            "series": [{"name": "旧方案", "values": [72, 58, 64]}, {"name": "新方案", "values": [91, 84, 88]}],
+            "orientation": "vertical",
+            "source": "评测集 v3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "registered-process-flow",
+      "title": "Process Flow",
+      "purpose": "Demonstrate editable process nodes and connectors",
+      "layoutId": "diagram-explain",
+      "content": [
+        {"id": "title", "type": "text", "role": "title", "text": "Process Flow"},
+        {
+          "id": "reference-process",
+          "type": "diagram",
+          "componentId": "process-flow",
+          "componentVersion": "1.0.0",
+          "role": "explanation",
+          "props": {
+            "nodes": [{"id": "intake", "label": "接收参考"}, {"id": "analyze", "label": "拆解语义"}, {"id": "register", "label": "注册验证"}],
+            "edges": [{"from": "intake", "to": "analyze"}, {"from": "analyze", "to": "register"}],
+            "direction": "horizontal"
+          }
+        }
+      ]
+    },
+    {
+      "id": "registered-architecture-map",
+      "title": "Architecture Map",
+      "purpose": "Demonstrate editable layers, systems, and interfaces",
+      "layoutId": "diagram-explain",
+      "content": [
+        {"id": "title", "type": "text", "role": "title", "text": "Architecture Map"},
+        {
+          "id": "ppt-architecture",
+          "type": "diagram",
+          "componentId": "architecture-map",
+          "componentVersion": "1.0.0",
+          "role": "explanation",
+          "props": {
+            "layers": ["输入层", "语义层", "输出层"],
+            "systems": [{"id": "input", "label": "参考资料", "layer": "输入层"}, {"id": "model", "label": "Deck Model", "layer": "语义层"}, {"id": "pptx", "label": "PPTX", "layer": "输出层"}],
+            "interfaces": [{"from": "input", "to": "model"}, {"from": "model", "to": "pptx"}]
+          }
+        }
+      ]
+    },
+    {
+      "id": "registered-org-chart",
+      "title": "Organization Chart",
+      "purpose": "Demonstrate editable people cards and reporting lines",
+      "layoutId": "hierarchy-explain",
+      "content": [
+        {"id": "title", "type": "text", "role": "title", "text": "Organization Chart"},
+        {
+          "id": "delivery-team",
+          "type": "diagram",
+          "componentId": "org-chart",
+          "componentVersion": "1.0.0",
+          "role": "hierarchy",
+          "props": {
+            "people": [{"id": "lead", "name": "项目负责人", "title": "Program Lead"}, {"id": "design", "name": "设计系统", "title": "Design Lead"}, {"id": "engineering", "name": "渲染工程", "title": "Engineering Lead"}],
+            "reportingLines": [{"from": "lead", "to": "design"}, {"from": "lead", "to": "engineering"}]
+          }
+        }
+      ]
+    },
+    {
+      "id": "registered-timeline",
+      "title": "Timeline",
+      "purpose": "Demonstrate editable milestone geometry",
+      "layoutId": "timeline-explain",
+      "content": [
+        {"id": "title", "type": "text", "role": "title", "text": "Timeline"},
+        {
+          "id": "delivery-timeline",
+          "type": "diagram",
+          "componentId": "timeline",
+          "componentVersion": "1.0.0",
+          "role": "milestone",
+          "props": {
+            "events": [{"id": "audit", "date": "第 1 周", "label": "来源审计"}, {"id": "contract", "date": "第 2 周", "label": "语义契约"}, {"id": "release", "date": "第 4 周", "label": "验证发布"}],
+            "direction": "horizontal"
+          }
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "representativeSlideIds": ["registered-metric-card", "registered-trend-line", "registered-architecture-map"],
+    "evidence": [
+      {"slideId": "registered-metric-card", "viewport": "1600x900", "structure": "pass", "render": "unknown", "export": "unknown"},
+      {"slideId": "registered-trend-line", "viewport": "1600x900", "structure": "pass", "render": "unknown", "export": "unknown"},
+      {"slideId": "registered-architecture-map", "viewport": "1600x900", "structure": "pass", "render": "unknown", "export": "unknown"}
+    ]
+  }
+}

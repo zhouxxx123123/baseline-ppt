@@ -1,0 +1,210 @@
+{
+  "schemaVersion": "1.0",
+  "license": "AGPL-3.0-only",
+  "componentPack": "workforceos-core-components@1.0.0",
+  "fixtures": [
+    {
+      "id": "metric-card-default",
+      "componentId": "metric-card",
+      "props": {
+        "value": 42,
+        "unit": "%",
+        "label": "自动化覆盖率",
+        "trend": "up",
+        "comparison": "较上季度 +8%",
+        "source": "内部运营数据"
+      }
+    },
+    {
+      "id": "metric-card-long-label",
+      "componentId": "metric-card",
+      "props": {
+        "value": 12800,
+        "unit": " runs",
+        "label": "Average monthly successfully completed workline executions",
+        "trend": "neutral",
+        "comparison": "rolling 90-day average"
+      }
+    },
+    {
+      "id": "trend-line-default",
+      "componentId": "trend-line",
+      "props": {
+        "title": "季度采用率趋势",
+        "categories": ["Q1", "Q2", "Q3", "Q4"],
+        "series": [
+          {"name": "采用率", "values": [18, 27, 39, 52]},
+          {"name": "目标", "values": [20, 30, 40, 50]}
+        ],
+        "source": "产品分析"
+      }
+    },
+    {
+      "id": "trend-line-zero-negative",
+      "componentId": "trend-line",
+      "props": {
+        "title": "净变化",
+        "categories": ["一月", "二月", "三月", "四月", "五月"],
+        "series": [{"name": "变化", "values": [-8, 0, 6, 14, 9]}]
+      }
+    },
+    {
+      "id": "comparison-bars-default",
+      "componentId": "comparison-bars",
+      "props": {
+        "title": "方案效果对比",
+        "categories": ["准确率", "速度", "覆盖率"],
+        "series": [
+          {"name": "旧方案", "values": [72, 58, 64]},
+          {"name": "新方案", "values": [91, 84, 88]}
+        ],
+        "orientation": "vertical",
+        "source": "评测集 v3"
+      }
+    },
+    {
+      "id": "comparison-bars-horizontal",
+      "componentId": "comparison-bars",
+      "props": {
+        "categories": ["North America", "Europe", "Asia Pacific", "Latin America"],
+        "series": [{"name": "Pipeline", "values": [120, 96, 148, 54]}],
+        "orientation": "horizontal"
+      }
+    },
+    {
+      "id": "process-flow-default",
+      "componentId": "process-flow",
+      "props": {
+        "title": "从参考到组件",
+        "direction": "horizontal",
+        "nodes": [
+          {"id": "intake", "label": "接收参考", "description": "链接、截图或仓库"},
+          {"id": "analyze", "label": "拆解语义", "description": "内容、结构、视觉和行为"},
+          {"id": "normalize", "label": "标准化", "description": "组件契约与令牌"},
+          {"id": "register", "label": "注册验证", "description": "HTML 与 PPTX"}
+        ],
+        "edges": [
+          {"from": "intake", "to": "analyze"},
+          {"from": "analyze", "to": "normalize"},
+          {"from": "normalize", "to": "register"}
+        ]
+      }
+    },
+    {
+      "id": "process-flow-vertical",
+      "componentId": "process-flow",
+      "props": {
+        "direction": "vertical",
+        "nodes": [
+          {"id": "discover", "label": "Discover"},
+          {"id": "decide", "label": "Decide"},
+          {"id": "deliver", "label": "Deliver"}
+        ],
+        "edges": [
+          {"from": "discover", "to": "decide", "label": "evidence"},
+          {"from": "decide", "to": "deliver", "label": "approval"}
+        ]
+      }
+    },
+    {
+      "id": "architecture-map-default",
+      "componentId": "architecture-map",
+      "props": {
+        "title": "PPT 系统架构",
+        "layers": ["输入层", "语义层", "输出层"],
+        "systems": [
+          {"id": "references", "label": "参考资料", "layer": "输入层"},
+          {"id": "deck-model", "label": "Deck Model", "layer": "语义层"},
+          {"id": "registry", "label": "Component Registry", "layer": "语义层"},
+          {"id": "html", "label": "HTML", "layer": "输出层"},
+          {"id": "pptx", "label": "PPTX", "layer": "输出层"}
+        ],
+        "interfaces": [
+          {"from": "references", "to": "deck-model"},
+          {"from": "registry", "to": "deck-model"},
+          {"from": "deck-model", "to": "html"},
+          {"from": "deck-model", "to": "pptx"}
+        ]
+      }
+    },
+    {
+      "id": "architecture-map-long-label",
+      "componentId": "architecture-map",
+      "props": {
+        "layers": ["Experience", "Orchestration", "Data"],
+        "systems": [
+          {"id": "workspace", "label": "Collaborative presentation authoring workspace", "layer": "Experience"},
+          {"id": "compiler", "label": "Deterministic semantic component compiler", "layer": "Orchestration"},
+          {"id": "registry-store", "label": "Versioned component and provenance registry", "layer": "Data"}
+        ],
+        "interfaces": [
+          {"from": "workspace", "to": "compiler"},
+          {"from": "compiler", "to": "registry-store"}
+        ]
+      }
+    },
+    {
+      "id": "org-chart-default",
+      "componentId": "org-chart",
+      "props": {
+        "title": "交付团队",
+        "people": [
+          {"id": "lead", "name": "项目负责人", "title": "Program Lead"},
+          {"id": "design", "name": "设计系统", "title": "Design Lead"},
+          {"id": "engineering", "name": "渲染工程", "title": "Engineering Lead"},
+          {"id": "qa", "name": "质量验证", "title": "QA Lead"}
+        ],
+        "reportingLines": [
+          {"from": "lead", "to": "design"},
+          {"from": "lead", "to": "engineering"},
+          {"from": "lead", "to": "qa"}
+        ]
+      }
+    },
+    {
+      "id": "org-chart-multi-level",
+      "componentId": "org-chart",
+      "props": {
+        "people": [
+          {"id": "ceo", "name": "Alex Chen", "title": "CEO"},
+          {"id": "vp-product", "name": "Morgan Li", "title": "VP Product"},
+          {"id": "vp-tech", "name": "Taylor Wang", "title": "VP Engineering"},
+          {"id": "pm", "name": "Riley Zhao", "title": "Product Manager", "team": "Presentation Systems"},
+          {"id": "engineer", "name": "Jordan Xu", "title": "Staff Engineer", "team": "Rendering"}
+        ],
+        "reportingLines": [
+          {"from": "ceo", "to": "vp-product"},
+          {"from": "ceo", "to": "vp-tech"},
+          {"from": "vp-product", "to": "pm"},
+          {"from": "vp-tech", "to": "engineer"}
+        ]
+      }
+    },
+    {
+      "id": "timeline-default",
+      "componentId": "timeline",
+      "props": {
+        "title": "组件库落地路线",
+        "direction": "horizontal",
+        "events": [
+          {"id": "audit", "date": "第 1 周", "label": "来源审计", "status": "complete"},
+          {"id": "contract", "date": "第 2 周", "label": "语义契约", "status": "complete"},
+          {"id": "adapter", "date": "第 3 周", "label": "适配器", "status": "active"},
+          {"id": "release", "date": "第 4 周", "label": "验证发布", "status": "planned"}
+        ]
+      }
+    },
+    {
+      "id": "timeline-vertical",
+      "componentId": "timeline",
+      "props": {
+        "direction": "vertical",
+        "events": [
+          {"id": "research", "date": "2026-08-01", "label": "Research references"},
+          {"id": "build", "date": "2026-08-15", "label": "Build original semantic components"},
+          {"id": "verify", "date": "2026-08-22", "label": "Verify exported artifacts"}
+        ]
+      }
+    }
+  ]
+}

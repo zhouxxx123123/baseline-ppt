@@ -1,0 +1,4 @@
+interface:
+  display_name: "WorkforceOS PPT Builder"
+  short_description: "Plan, render, and verify editable PPT decks"
+  default_prompt: "Use $build-workforceos-ppt to turn my materials into an editable, validated presentation deck."

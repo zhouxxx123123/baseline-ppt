@@ -1,0 +1,378 @@
+{
+  "schemaVersion": "1.0",
+  "library": {
+    "id": "workforceos-ppt-components",
+    "name": "WorkforceOS Core PPT Components",
+    "version": "1.1.0",
+    "source": "internal-independent-implementation",
+    "ownership": "company-owned",
+    "license": "AGPL-3.0-only",
+    "approvalStatus": "candidate",
+    "validationScope": "compiler-level"
+  },
+  "components": [
+    {
+      "id": "metric-card",
+      "version": "1.0.0",
+      "name": "Metric Card",
+      "category": "data",
+      "source": {
+        "kind": "independent-implementation",
+        "location": "scripts/compile_core_component.py#metric-card",
+        "license": "AGPL-3.0-only",
+        "ownership": "company-owned",
+        "identity": "core-component-pack:1.0.0",
+        "licenseEvidence": "LICENSE: SPDX AGPL-3.0-only"
+      },
+      "semanticTypes": ["metric"],
+      "semanticRoles": ["evidence", "summary", "callout"],
+      "propsSchema": {
+        "value": {"type": "number", "required": true},
+        "unit": {"type": "string"},
+        "label": {"type": "string", "required": true},
+        "trend": {"type": "enum", "values": ["up", "down", "neutral"], "default": "neutral"},
+        "comparison": {"type": "string"},
+        "source": {"type": "string"}
+      },
+      "variants": ["default", "positive", "warning", "negative"],
+      "tokenBindings": {
+        "surface": "colors.surface",
+        "value": "colors.text",
+        "label": "colors.muted",
+        "accent": "colors.accent",
+        "positive": "colors.positive",
+        "warning": "colors.warning",
+        "radius": "radii.card"
+      },
+      "layoutConstraints": {"minWidth": 240, "maxWidth": 640, "density": ["low", "medium"]},
+      "adapters": {
+        "html": {
+          "status": "native",
+          "implementation": "core.html.metric-card",
+          "editability": "semantic",
+          "rendererVersion": "1.0.0",
+          "propMapping": "identity",
+          "tokenMapping": "style-pack-css-variables",
+          "evidence": {"render": "unknown", "geometry": "unknown", "editability": "pass", "tokens": "pass", "accessibility": "pass", "export": "unknown", "assets": "not-applicable"}
+        },
+        "pptx": {
+          "status": "mapped",
+          "implementation": "core.pptx.metric-card",
+          "editability": "semantic",
+          "rendererVersion": "1.0.0",
+          "propMapping": "identity",
+          "tokenMapping": "style-pack",
+          "evidence": {"render": "unknown", "geometry": "unknown", "editability": "unknown", "tokens": "pass", "accessibility": "unknown", "export": "unknown", "assets": "not-applicable"}
+        },
+        "pdf": {"status": "unknown", "editability": "unknown"},
+        "png": {"status": "unknown", "editability": "unknown"}
+      },
+      "fallback": {"kind": "native-text-and-shapes", "preserves": ["value", "unit", "label", "trend", "comparison", "source"]},
+      "validation": {"fixtures": ["metric-card-default", "metric-card-long-label"], "requiredChecks": ["props", "tokens", "overflow", "pptx-editability", "export"]},
+      "provenance": {"derivedFrom": "original semantic blueprint:metric-card", "transferDecision": "PRINCIPLE_ONLY"}
+    },
+    {
+      "id": "trend-line",
+      "version": "1.0.0",
+      "name": "Trend Line",
+      "category": "data",
+      "source": {
+        "kind": "independent-implementation",
+        "location": "scripts/compile_core_component.py#trend-line",
+        "license": "AGPL-3.0-only",
+        "ownership": "company-owned",
+        "identity": "core-component-pack:1.0.0",
+        "licenseEvidence": "LICENSE: SPDX AGPL-3.0-only"
+      },
+      "semanticTypes": ["chart"],
+      "semanticRoles": ["evidence", "trend", "analysis"],
+      "propsSchema": {
+        "title": {"type": "string"},
+        "categories": {"type": "array", "required": true},
+        "series": {"type": "array", "required": true},
+        "source": {"type": "string"},
+        "showLegend": {"type": "boolean"}
+      },
+      "variants": ["default", "compact", "annotated"],
+      "tokenBindings": {"title": "colors.text", "axis": "colors.muted", "series": "charts.categorical", "source": "colors.muted"},
+      "layoutConstraints": {"minWidth": 480, "maxWidth": 1200, "minHeight": 260, "maxCategories": 24, "maxSeries": 8, "density": ["medium", "high"]},
+      "adapters": {
+        "html": {
+          "status": "native",
+          "implementation": "core.html.trend-line",
+          "editability": "semantic",
+          "rendererVersion": "1.0.0",
+          "propMapping": "identity",
+          "tokenMapping": "style-pack-css-variables",
+          "evidence": {"render": "unknown", "geometry": "unknown", "editability": "pass", "tokens": "pass", "accessibility": "pass", "export": "unknown", "assets": "not-applicable"}
+        },
+        "pptx": {
+          "status": "mapped",
+          "implementation": "core.pptx.trend-line",
+          "editability": "semantic",
+          "rendererVersion": "1.0.0",
+          "propMapping": "native-line-chart",
+          "tokenMapping": "style-pack",
+          "evidence": {"render": "unknown", "geometry": "unknown", "editability": "unknown", "tokens": "pass", "accessibility": "unknown", "export": "unknown", "assets": "not-applicable"}
+        },
+        "pdf": {"status": "unknown", "editability": "unknown"},
+        "png": {"status": "unknown", "editability": "unknown"}
+      },
+      "fallback": {"kind": "native-table-and-sparkline", "preserves": ["categories", "series", "title", "source"]},
+      "validation": {"fixtures": ["trend-line-default", "trend-line-zero-negative"], "requiredChecks": ["data-shape", "axis", "legend", "tokens", "pptx-editability", "export"]},
+      "provenance": {"derivedFrom": "original semantic blueprint:trend-line", "transferDecision": "PRINCIPLE_ONLY"}
+    },
+    {
+      "id": "comparison-bars",
+      "version": "1.0.0",
+      "name": "Comparison Bars",
+      "category": "data",
+      "source": {
+        "kind": "independent-implementation",
+        "location": "scripts/compile_core_component.py#comparison-bars",
+        "license": "AGPL-3.0-only",
+        "ownership": "company-owned",
+        "identity": "core-component-pack:1.0.0",
+        "licenseEvidence": "LICENSE: SPDX AGPL-3.0-only"
+      },
+      "semanticTypes": ["chart"],
+      "semanticRoles": ["evidence", "comparison", "analysis"],
+      "propsSchema": {
+        "title": {"type": "string"},
+        "categories": {"type": "array", "required": true},
+        "series": {"type": "array", "required": true},
+        "orientation": {"type": "enum", "values": ["vertical", "horizontal"], "default": "vertical"},
+        "source": {"type": "string"},
+        "showLegend": {"type": "boolean"}
+      },
+      "variants": ["vertical", "horizontal", "grouped"],
+      "tokenBindings": {"title": "colors.text", "axis": "colors.muted", "series": "charts.categorical", "source": "colors.muted"},
+      "layoutConstraints": {"minWidth": 480, "maxWidth": 1200, "minHeight": 260, "maxCategories": 24, "maxSeries": 8, "density": ["medium", "high"]},
+      "adapters": {
+        "html": {
+          "status": "native",
+          "implementation": "core.html.comparison-bars",
+          "editability": "semantic",
+          "rendererVersion": "1.0.0",
+          "propMapping": "identity",
+          "tokenMapping": "style-pack-css-variables",
+          "evidence": {"render": "unknown", "geometry": "unknown", "editability": "pass", "tokens": "pass", "accessibility": "pass", "export": "unknown", "assets": "not-applicable"}
+        },
+        "pptx": {
+          "status": "mapped",
+          "implementation": "core.pptx.comparison-bars",
+          "editability": "semantic",
+          "rendererVersion": "1.0.0",
+          "propMapping": "native-bar-or-column-chart",
+          "tokenMapping": "style-pack",
+          "evidence": {"render": "unknown", "geometry": "unknown", "editability": "unknown", "tokens": "pass", "accessibility": "unknown", "export": "unknown", "assets": "not-applicable"}
+        },
+        "pdf": {"status": "unknown", "editability": "unknown"},
+        "png": {"status": "unknown", "editability": "unknown"}
+      },
+      "fallback": {"kind": "native-table-and-bars", "preserves": ["categories", "series", "orientation", "title", "source"]},
+      "validation": {"fixtures": ["comparison-bars-default", "comparison-bars-horizontal"], "requiredChecks": ["data-shape", "orientation", "legend", "tokens", "pptx-editability", "export"]},
+      "provenance": {"derivedFrom": "original semantic blueprint:comparison-bars", "transferDecision": "PRINCIPLE_ONLY"}
+    },
+    {
+      "id": "process-flow",
+      "version": "1.0.0",
+      "name": "Process Flow",
+      "category": "diagram",
+      "source": {
+        "kind": "independent-implementation",
+        "location": "scripts/compile_core_component.py#process-flow",
+        "license": "AGPL-3.0-only",
+        "ownership": "company-owned",
+        "identity": "core-component-pack:1.0.0",
+        "licenseEvidence": "LICENSE: SPDX AGPL-3.0-only"
+      },
+      "semanticTypes": ["diagram"],
+      "semanticRoles": ["process", "sequence", "explanation"],
+      "propsSchema": {
+        "title": {"type": "string"},
+        "nodes": {"type": "array", "required": true},
+        "edges": {"type": "array", "required": true},
+        "direction": {"type": "enum", "values": ["horizontal", "vertical"], "default": "horizontal"},
+        "annotations": {"type": "array"}
+      },
+      "variants": ["horizontal", "vertical", "staged"],
+      "tokenBindings": {"surface": "colors.surface", "node": "colors.surfaceRaised", "label": "colors.text", "connector": "colors.muted", "active": "colors.accent"},
+      "layoutConstraints": {"minWidth": 560, "maxWidth": 1280, "maxNodes": 12, "maxEdges": 18, "density": ["low", "medium"]},
+      "adapters": {
+        "html": {
+          "status": "native",
+          "implementation": "core.html.process-flow",
+          "editability": "semantic",
+          "rendererVersion": "1.0.0",
+          "propMapping": "semantic-node-edge",
+          "tokenMapping": "style-pack-css-variables",
+          "evidence": {"render": "unknown", "geometry": "unknown", "editability": "pass", "tokens": "pass", "accessibility": "pass", "export": "unknown", "assets": "not-applicable"}
+        },
+        "pptx": {
+          "status": "mapped",
+          "implementation": "core.pptx.process-flow",
+          "editability": "semantic",
+          "rendererVersion": "1.0.0",
+          "propMapping": "native-shapes-and-connectors",
+          "tokenMapping": "style-pack",
+          "evidence": {"render": "unknown", "geometry": "unknown", "editability": "unknown", "tokens": "pass", "accessibility": "unknown", "export": "unknown", "assets": "not-applicable"}
+        },
+        "pdf": {"status": "unknown", "editability": "unknown"},
+        "png": {"status": "unknown", "editability": "unknown"}
+      },
+      "fallback": {"kind": "ordered-list-with-relations", "preserves": ["nodes", "edges", "direction", "annotations"]},
+      "validation": {"fixtures": ["process-flow-default", "process-flow-vertical"], "requiredChecks": ["node-ids", "edge-references", "reading-order", "connectors", "pptx-editability", "export"]},
+      "provenance": {"derivedFrom": "original semantic blueprint:process-flow", "transferDecision": "PRINCIPLE_ONLY"}
+    },
+    {
+      "id": "architecture-map",
+      "version": "1.0.0",
+      "name": "Architecture Map",
+      "category": "diagram",
+      "source": {
+        "kind": "independent-implementation",
+        "location": "scripts/compile_core_component.py#architecture-map",
+        "license": "AGPL-3.0-only",
+        "ownership": "company-owned",
+        "identity": "core-component-pack:1.0.0",
+        "licenseEvidence": "LICENSE: SPDX AGPL-3.0-only"
+      },
+      "semanticTypes": ["diagram"],
+      "semanticRoles": ["architecture", "system", "explanation"],
+      "propsSchema": {
+        "title": {"type": "string"},
+        "layers": {"type": "array", "required": true},
+        "systems": {"type": "array", "required": true},
+        "interfaces": {"type": "array", "required": true},
+        "boundaries": {"type": "array"}
+      },
+      "variants": ["layered", "bounded", "dependency-focused"],
+      "tokenBindings": {"layer": "colors.surface", "system": "colors.surfaceRaised", "label": "colors.text", "connector": "colors.muted", "boundary": "colors.accent"},
+      "layoutConstraints": {"minWidth": 640, "maxWidth": 1280, "maxLayers": 8, "maxNodes": 24, "maxEdges": 36, "density": ["medium", "high"]},
+      "adapters": {
+        "html": {
+          "status": "native",
+          "implementation": "core.html.architecture-map",
+          "editability": "semantic",
+          "rendererVersion": "1.0.0",
+          "propMapping": "semantic-layered-graph",
+          "tokenMapping": "style-pack-css-variables",
+          "evidence": {"render": "unknown", "geometry": "unknown", "editability": "pass", "tokens": "pass", "accessibility": "pass", "export": "unknown", "assets": "not-applicable"}
+        },
+        "pptx": {
+          "status": "mapped",
+          "implementation": "core.pptx.architecture-map",
+          "editability": "semantic",
+          "rendererVersion": "1.0.0",
+          "propMapping": "native-groups-shapes-connectors",
+          "tokenMapping": "style-pack",
+          "evidence": {"render": "unknown", "geometry": "unknown", "editability": "unknown", "tokens": "pass", "accessibility": "unknown", "export": "unknown", "assets": "not-applicable"}
+        },
+        "pdf": {"status": "unknown", "editability": "unknown"},
+        "png": {"status": "unknown", "editability": "unknown"}
+      },
+      "fallback": {"kind": "layered-native-shapes", "preserves": ["layers", "systems", "interfaces", "boundaries"]},
+      "validation": {"fixtures": ["architecture-map-default", "architecture-map-long-label"], "requiredChecks": ["layer-membership", "edge-references", "overflow", "connectors", "pptx-editability", "export"]},
+      "provenance": {"derivedFrom": "original semantic blueprint:architecture-map", "transferDecision": "PRINCIPLE_ONLY"}
+    },
+    {
+      "id": "org-chart",
+      "version": "1.0.0",
+      "name": "Organization Chart",
+      "category": "diagram",
+      "source": {
+        "kind": "independent-implementation",
+        "location": "scripts/compile_core_component.py#org-chart",
+        "license": "AGPL-3.0-only",
+        "ownership": "company-owned",
+        "identity": "core-component-pack:1.0.0",
+        "licenseEvidence": "LICENSE: SPDX AGPL-3.0-only"
+      },
+      "semanticTypes": ["diagram"],
+      "semanticRoles": ["organization", "hierarchy", "explanation"],
+      "propsSchema": {
+        "title": {"type": "string"},
+        "people": {"type": "array", "required": true},
+        "reportingLines": {"type": "array", "required": true}
+      },
+      "variants": ["compact", "standard", "team-grouped"],
+      "tokenBindings": {"card": "colors.surface", "name": "colors.text", "title": "colors.muted", "connector": "colors.muted", "vacancy": "colors.warning"},
+      "layoutConstraints": {"minWidth": 640, "maxWidth": 1280, "maxPeople": 31, "maxReportingLines": 40, "density": ["medium", "high"]},
+      "adapters": {
+        "html": {
+          "status": "native",
+          "implementation": "core.html.org-chart",
+          "editability": "semantic",
+          "rendererVersion": "1.0.0",
+          "propMapping": "semantic-hierarchy",
+          "tokenMapping": "style-pack-css-variables",
+          "evidence": {"render": "unknown", "geometry": "unknown", "editability": "pass", "tokens": "pass", "accessibility": "pass", "export": "unknown", "assets": "not-applicable"}
+        },
+        "pptx": {
+          "status": "mapped",
+          "implementation": "core.pptx.org-chart",
+          "editability": "semantic",
+          "rendererVersion": "1.0.0",
+          "propMapping": "native-person-cards-and-connectors",
+          "tokenMapping": "style-pack",
+          "evidence": {"render": "unknown", "geometry": "unknown", "editability": "unknown", "tokens": "pass", "accessibility": "unknown", "export": "unknown", "assets": "not-applicable"}
+        },
+        "pdf": {"status": "unknown", "editability": "unknown"},
+        "png": {"status": "unknown", "editability": "unknown"}
+      },
+      "fallback": {"kind": "indented-hierarchy-list", "preserves": ["people", "reportingLines"]},
+      "validation": {"fixtures": ["org-chart-default", "org-chart-multi-level"], "requiredChecks": ["person-ids", "reporting-references", "cycle-detection", "reading-order", "pptx-editability", "export"]},
+      "provenance": {"derivedFrom": "original semantic blueprint:org-chart", "transferDecision": "PRINCIPLE_ONLY"}
+    },
+    {
+      "id": "timeline",
+      "version": "1.0.0",
+      "name": "Timeline",
+      "category": "diagram",
+      "source": {
+        "kind": "independent-implementation",
+        "location": "scripts/compile_core_component.py#timeline",
+        "license": "AGPL-3.0-only",
+        "ownership": "company-owned",
+        "identity": "core-component-pack:1.0.0",
+        "licenseEvidence": "LICENSE: SPDX AGPL-3.0-only"
+      },
+      "semanticTypes": ["diagram"],
+      "semanticRoles": ["time", "sequence", "milestone"],
+      "propsSchema": {
+        "title": {"type": "string"},
+        "events": {"type": "array", "required": true},
+        "direction": {"type": "enum", "values": ["horizontal", "vertical"], "default": "horizontal"}
+      },
+      "variants": ["horizontal", "vertical", "status"],
+      "tokenBindings": {"axis": "colors.muted", "milestone": "colors.accent", "label": "colors.text", "date": "colors.muted", "complete": "colors.positive"},
+      "layoutConstraints": {"minWidth": 560, "maxWidth": 1280, "maxEvents": 12, "density": ["low", "medium"]},
+      "adapters": {
+        "html": {
+          "status": "native",
+          "implementation": "core.html.timeline",
+          "editability": "semantic",
+          "rendererVersion": "1.0.0",
+          "propMapping": "semantic-events",
+          "tokenMapping": "style-pack-css-variables",
+          "evidence": {"render": "unknown", "geometry": "unknown", "editability": "pass", "tokens": "pass", "accessibility": "pass", "export": "unknown", "assets": "not-applicable"}
+        },
+        "pptx": {
+          "status": "mapped",
+          "implementation": "core.pptx.timeline",
+          "editability": "semantic",
+          "rendererVersion": "1.0.0",
+          "propMapping": "native-lines-shapes-text",
+          "tokenMapping": "style-pack",
+          "evidence": {"render": "unknown", "geometry": "unknown", "editability": "unknown", "tokens": "pass", "accessibility": "unknown", "export": "unknown", "assets": "not-applicable"}
+        },
+        "pdf": {"status": "unknown", "editability": "unknown"},
+        "png": {"status": "unknown", "editability": "unknown"}
+      },
+      "fallback": {"kind": "dated-ordered-list", "preserves": ["events", "direction"]},
+      "validation": {"fixtures": ["timeline-default", "timeline-vertical"], "requiredChecks": ["event-ids", "reading-order", "overflow", "pptx-editability", "export"]},
+      "provenance": {"derivedFrom": "original semantic blueprint:timeline", "transferDecision": "PRINCIPLE_ONLY"}
+    }
+  ]
+}

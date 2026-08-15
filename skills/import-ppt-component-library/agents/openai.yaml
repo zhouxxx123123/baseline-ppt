@@ -1,0 +1,4 @@
+interface:
+  display_name: "PPT Component Library Importer"
+  short_description: "Import and validate reusable PPT components"
+  default_prompt: "Use $import-ppt-component-library to inspect this component source and build a validated PPT Component Registry."

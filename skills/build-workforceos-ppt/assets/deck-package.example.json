@@ -1,0 +1,176 @@
+{
+  "schemaVersion": "1.0",
+  "license": "AGPL-3.0-only",
+  "deck": {
+    "id": "workforceos-proposal",
+    "title": "From Work Visibility to Operational Leverage",
+    "goal": "Obtain approval for a focused pilot",
+    "audience": ["Operations leadership", "Product leadership"],
+    "taskType": "proposal",
+    "presentationMode": "formal",
+    "targetMinutes": 10,
+    "stylePackId": "workforceos-dark"
+  },
+  "layoutRegistry": [
+    {
+      "id": "cover-hero",
+      "contentShapes": ["thesis"],
+      "requiredRoles": ["title", "subtitle"],
+      "allowedNodeTypes": ["text"],
+      "capabilities": ["html", "pptx", "pdf"]
+    },
+    {
+      "id": "split-evidence",
+      "contentShapes": ["comparison", "evidence"],
+      "requiredRoles": ["title", "left", "right"],
+      "allowedNodeTypes": ["text", "metric", "citation"],
+      "capabilities": ["html", "pptx", "pdf"]
+    },
+    {
+      "id": "architecture-flow",
+      "contentShapes": ["architecture", "process"],
+      "requiredRoles": ["title", "diagram"],
+      "allowedNodeTypes": ["text", "diagram", "citation"],
+      "capabilities": ["html", "pptx", "pdf"]
+    }
+  ],
+  "assets": [],
+  "slides": [
+    {
+      "id": "opening-thesis",
+      "title": "The operating system for visible work",
+      "purpose": "Establish the proposal's central thesis",
+      "layoutId": "cover-hero",
+      "content": [
+        {
+          "id": "title",
+          "type": "text",
+          "role": "title",
+          "text": "The operating system for visible work"
+        },
+        {
+          "id": "subtitle",
+          "type": "text",
+          "role": "subtitle",
+          "text": "Turn operational signals into decisions, delivery, and reusable learning."
+        }
+      ],
+      "speakerNotes": {
+        "purpose": "Frame the pilot as an operating leverage decision",
+        "talk": [
+          "Most teams already have enough tools but not enough shared visibility.",
+          "The proposal connects evidence, decisions, and execution in one workline.",
+          "Today we are asking for a focused pilot, not a platform-wide migration."
+        ],
+        "transition": "Show the cost of the current fragmented workflow.",
+        "minutes": 1.5
+      }
+    },
+    {
+      "id": "current-gap",
+      "title": "The gap is not activity; it is continuity",
+      "purpose": "Contrast the current state with the desired operating state",
+      "layoutId": "split-evidence",
+      "content": [
+        {
+          "id": "title",
+          "type": "text",
+          "role": "title",
+          "text": "The gap is not activity; it is continuity"
+        },
+        {
+          "id": "left",
+          "type": "text",
+          "role": "left",
+          "text": "Signals, decisions, and tasks live in separate tools and lose context at each handoff."
+        },
+        {
+          "id": "right",
+          "type": "text",
+          "role": "right",
+          "text": "A shared workline preserves context, evidence, ownership, and delivery history."
+        }
+      ],
+      "speakerNotes": {
+        "purpose": "Make the operational failure concrete",
+        "talk": [
+          "The team is busy, but evidence is repeatedly reconstructed.",
+          "Each handoff introduces delay and interpretation loss.",
+          "Continuity is the leverage point the pilot will test."
+        ],
+        "transition": "Explain the minimum architecture needed for continuity.",
+        "minutes": 2.5
+      }
+    },
+    {
+      "id": "pilot-architecture",
+      "title": "A small architecture with a deep contract",
+      "purpose": "Explain how the pilot connects planning, execution, and evidence",
+      "layoutId": "architecture-flow",
+      "content": [
+        {
+          "id": "title",
+          "type": "text",
+          "role": "title",
+          "text": "A small architecture with a deep contract"
+        },
+        {
+          "id": "diagram",
+          "type": "diagram",
+          "role": "diagram",
+          "nodes": [
+            {"id": "context", "label": "Context"},
+            {"id": "plan", "label": "Plan"},
+            {"id": "execution", "label": "Execution"},
+            {"id": "evidence", "label": "Evidence"}
+          ],
+          "edges": [
+            {"from": "context", "to": "plan"},
+            {"from": "plan", "to": "execution"},
+            {"from": "execution", "to": "evidence"}
+          ]
+        }
+      ],
+      "speakerNotes": {
+        "purpose": "Demonstrate that the pilot has a bounded system shape",
+        "talk": [
+          "The interface stays small: context, plan, execution, and evidence.",
+          "Each stage preserves stable identity instead of passing screenshots.",
+          "The pilot measures continuity before expanding breadth."
+        ],
+        "transition": "Close with the requested decision and next action.",
+        "minutes": 3.0
+      }
+    }
+  ],
+  "validation": {
+    "representativeSlideIds": [
+      "opening-thesis",
+      "current-gap",
+      "pilot-architecture"
+    ],
+    "evidence": [
+      {
+        "slideId": "opening-thesis",
+        "viewport": "1600x900",
+        "structure": "pass",
+        "render": "unknown",
+        "export": "unknown"
+      },
+      {
+        "slideId": "current-gap",
+        "viewport": "1600x900",
+        "structure": "pass",
+        "render": "unknown",
+        "export": "unknown"
+      },
+      {
+        "slideId": "pilot-architecture",
+        "viewport": "1600x900",
+        "structure": "pass",
+        "render": "unknown",
+        "export": "unknown"
+      }
+    ]
+  }
+}
